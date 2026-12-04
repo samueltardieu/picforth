@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   tests:
     name: Tests (gforth ${{ matrix.gforth }})
@@ -14,7 +17,9 @@ jobs:
       matrix:
         gforth: ["0.7.3", "1.0.2"]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
 
       - name: Install gforth from Ubuntu
         if: matrix.gforth == '0.7.3'
@@ -26,7 +31,7 @@ jobs:
       - name: Cache gforth ${{ matrix.gforth }}
         if: matrix.gforth != '0.7.3'
         id: cache-gforth
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/gforth
           key: gforth-${{ matrix.gforth }}-${{ runner.os }}-v1
@@ -57,7 +62,9 @@ jobs:
   docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       - name: Install texinfo
         run: |
           sudo apt-get update
